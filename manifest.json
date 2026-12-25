@@ -1,0 +1,10 @@
+{
+  "name": "AI UNIVERSE",
+  "short_name": "AI UNIVERSE",
+  "description": "One app, many AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080b18",
+  "theme_color": "#080b18",
+  "icons": []
+}

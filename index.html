@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="AI UNIVERSE — единое пространство для работы с разными ИИ">
+<link rel="manifest" href="manifest.json">
+<title>AI UNIVERSE</title>
+<style>
+:root{color-scheme:dark;--bg:#080b18;--panel:#10172b;--panel2:#151f38;--line:#263354;--text:#edf3ff;--muted:#9aa9c8;--blue:#63b9ff;--violet:#a78bfa;--cyan:#62e5e5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#29366a 0,transparent 40%),radial-gradient(ellipse at 5% 40%,#14264c 0,transparent 35%),var(--bg);color:var(--text);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh;max-width:1600px;margin:auto}
+.sidebar{border-right:1px solid var(--line);padding:24px 16px;background:#080d1bcc;backdrop-filter:blur(18px);display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#58d7ff,#7565ff 65%,#c47bff);display:grid;place-items:center;color:#08101e;font-size:23px;font-weight:900;box-shadow:0 0 30px #6e8cff55}.brand strong{letter-spacing:1.8px;font-size:16px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
+.newchat{border:1px solid #4c78b8;background:linear-gradient(100deg,#1b4770,#3a3478);border-radius:13px;padding:13px;text-align:left;font-weight:650}
+.navtitle{font-size:10px;color:#7f91b7;letter-spacing:1.8px;padding:0 9px}.models{display:grid;gap:7px}.model{border:1px solid transparent;background:transparent;border-radius:12px;padding:11px 10px;display:flex;align-items:center;gap:10px;text-align:left;color:#dbe7ff}.model.active{background:#172441;border-color:#405b91;box-shadow:inset 0 0 18px #4268a51c}.model:hover{background:#172441}.modelicon{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:13px}.deep{background:#164d6b;color:#7de4ff}.gpt{background:#164d47;color:#72e7c3}.claude{background:#563522;color:#ffc18d}.gemini{background:#263d78;color:#9ec7ff}.local{background:#49356c;color:#d2b7ff}.model span:nth-child(2){flex:1}.model small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.status{width:7px;height:7px;border-radius:50%;background:#68738d}.status.ready{background:#53d6a1;box-shadow:0 0 9px #53d6a1}
+.sidebarbottom{margin-top:auto;display:grid;gap:8px}.sidebtn{background:transparent;border:1px solid var(--line);border-radius:11px;padding:11px;text-align:left;color:#b9c8e5}.sidebtn:hover{background:#17213a}
+.main{display:flex;flex-direction:column;min-width:0}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#090e1ccc;backdrop-filter:blur(18px);position:sticky;top:0;z-index:3}.topleft{display:flex;align-items:center;gap:12px}.current{font-weight:700;font-size:16px}.subcurrent{font-size:11px;color:var(--muted);margin-top:3px}.pill{border:1px solid #31547c;color:#8fd8ff;border-radius:20px;padding:6px 10px;font-size:11px;background:#14243a}.topactions{display:flex;gap:9px}.iconbtn{border:1px solid var(--line);background:#111a2d;border-radius:10px;padding:9px 12px}
+.content{width:min(900px,100%);margin:0 auto;padding:38px 28px 24px;display:flex;flex-direction:column;flex:1}.welcome{text-align:center;margin:auto auto 28px;padding:30px 0 12px}.orb{width:104px;height:104px;border-radius:50%;margin:0 auto 22px;background:radial-gradient(circle at 35% 30%,#c3f5ff,#5bbdff 20%,#5c64e8 48%,#321f73 72%,#0c1531);box-shadow:0 0 35px #5e9bff70,0 0 95px #7456ff30;position:relative}.orb:after{content:"";position:absolute;inset:12px;border:1px solid #d4f8ff88;border-radius:50%;box-shadow:inset 0 0 18px #fff5}.welcome h1{font-size:clamp(28px,5vw,43px);margin:0;letter-spacing:-1.5px}.gradient{background:linear-gradient(90deg,#83e5ff,#a9a0ff,#e4a4ff);-webkit-background-clip:text;background-clip:text;color:transparent}.welcome p{color:var(--muted);max-width:500px;line-height:1.6;margin:12px auto 0}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 auto 20px;width:min(620px,100%)}.quick button{border:1px solid var(--line);background:#101a30bb;border-radius:13px;padding:13px;text-align:left;color:#c8d6f1}.quick button:hover{border-color:#6484c2;background:#172441}.quick b{display:block;font-size:13px;margin-bottom:5px}.quick span{font-size:11px;color:var(--muted)}
+.messages{display:none;flex-direction:column;gap:16px;padding:10px 0 24px}.msg{max-width:85%;padding:14px 16px;border-radius:16px;line-height:1.55;white-space:pre-wrap}.msg.user{align-self:flex-end;background:linear-gradient(120deg,#284c82,#4b4389);border:1px solid #627fc0}.msg.ai{align-self:flex-start;background:#121d33;border:1px solid #2b3a5b}.msglabel{font-size:10px;color:#9db7df;margin-bottom:6px;letter-spacing:1px}
+.composer{position:sticky;bottom:0;padding:12px 0 8px;background:linear-gradient(transparent,#080b18 20%)}.composebox{border:1px solid #34476e;background:#111a2d;border-radius:18px;padding:12px;box-shadow:0 12px 45px #0006}.composebox textarea{width:100%;resize:none;min-height:55px;max-height:160px;border:0;outline:0;background:transparent;color:var(--text);padding:7px 8px}.composebottom{display:flex;align-items:center;justify-content:space-between;padding:4px 3px 0}.hint{font-size:11px;color:#7f91b2}.send{border:0;border-radius:11px;background:linear-gradient(110deg,#53c9ed,#8276f5);color:#081323;font-weight:800;padding:10px 18px}.notice{font-size:10px;color:#7384a5;text-align:center;margin-top:10px}
+.settings{display:none;position:fixed;inset:0;background:#020511b9;z-index:8;align-items:center;justify-content:center;padding:18px}.modal{width:min(540px,100%);background:#111a2e;border:1px solid #40547c;border-radius:20px;padding:22px;box-shadow:0 25px 90px #000b}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal h2{margin:0}.close{background:transparent;border:0;font-size:23px;color:#aab9d4}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:12px;color:#b7c7e3}.field input,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid #34466a;background:#091226;color:#eef4ff;outline:0}.field small{color:#8799ba;line-height:1.5}.save{background:#526fe2;border:0;border-radius:10px;padding:11px 16px;font-weight:700}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#20395b;border:1px solid #5a83b7;border-radius:12px;padding:11px 16px;z-index:10;display:none}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{height:65px;padding:0 15px}.content{padding:25px 16px 18px}.welcome{padding-top:25px}.orb{width:82px;height:82px}.quick{grid-template-columns:1fr 1fr}.msg{max-width:94%}.topactions .pill{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">✦</div><div><strong>AI UNIVERSE</strong><small>ONE APP · MANY AI</small></div></div>
+ <button class="newchat" id="newChat">＋　Новый чат</button>
+ <div class="navtitle">ВЫБЕРИ ИНТЕЛЛЕКТ</div>
+ <div class="models" id="modelList">
+  <button class="model active" data-model="deepseek"><span class="modelicon deep">D</span><span>DeepSeek<small>Reasoning & chat</small></span><i class="status"></i></button>
+  <button class="model" data-model="chatgpt"><span class="modelicon gpt">✳</span><span>ChatGPT<small>OpenAI models</small></span><i class="status"></i></button>
+  <button class="model" data-model="claude"><span class="modelicon claude">✳</span><span>Claude<small>Anthropic models</small></span><i class="status"></i></button>
+  <button class="model" data-model="gemini"><span class="modelicon gemini">✦</span><span>Gemini<small>Google models</small></span><i class="status"></i></button>
+  <button class="model" data-model="local"><span class="modelicon local">◎</span><span>Demo AI<small>Локальный пример</small></span><i class="status ready"></i></button>
+ </div>
+ <div class="sidebarbottom"><button class="sidebtn" id="settingsBtn">⚙　Настройки и API</button><button class="sidebtn" id="aboutBtn">ⓘ　О приложении</button></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="topleft"><div><div class="current" id="currentName">DeepSeek</div><div class="subcurrent" id="currentDesc">Выбрана модель · подключение не настроено</div></div></div><div class="topactions"><span class="pill">✦ COSMOS EDITION</span><button class="iconbtn" id="topSettings" aria-label="Настройки">⚙</button></div></header>
+ <section class="content">
+  <div class="welcome" id="welcome">
+   <div class="orb"></div><h1>Добро пожаловать в <span class="gradient">AI UNIVERSE</span></h1>
+   <p>Твоя вселенная искусственного интеллекта. Выбери модель и начни диалог в одном пространстве.</p>
+  </div>
+  <div class="quick" id="quick">
+   <button data-prompt="Объясни сложную тему простыми словами"><b>✧ Объяснить тему</b><span>Понятно и по шагам</span></button>
+   <button data-prompt="Помоги придумать необычную идею проекта"><b>⌘ Придумать проект</b><span>Идеи и вдохновение</span></button>
+   <button data-prompt="Напиши пример кода и объясни его"><b>⌁ Помощь с кодом</b><span>Разработка и программирование</span></button>
+   <button data-prompt="Составь план обучения на неделю"><b>◷ Составить план</b><span>Планирование и обучение</span></button>
+  </div>
+  <div class="messages" id="messages"></div>
+  <div class="composer"><div class="composebox"><textarea id="prompt" rows="2" placeholder="Спроси что-нибудь у выбранного ИИ..."></textarea><div class="composebottom"><span class="hint">Enter — отправить · Shift + Enter — новая строка</span><button class="send" id="send">Отправить ↑</button></div></div><div class="notice" id="notice">Демо-режим: для настоящих ответов добавь API-ключ в настройках. Ключ хранится только в этом браузере.</div></div>
+ </section>
+</main>
+</div>
+<div class="settings" id="settings">
+ <div class="modal"><div class="modalhead"><h2>Настройки подключения</h2><button class="close" id="closeSettings">×</button></div>
+  <p style="color:#9aabc9;font-size:13px;line-height:1.5">Подключи API выбранного провайдера. Не вставляй ключи на чужих устройствах. Для публичной версии понадобится защищённый сервер — хранить секретные ключи в браузере небезопасно.</p>
+  <div class="field"><label for="provider">Провайдер</label><select id="provider"><option value="deepseek">DeepSeek</option><option value="chatgpt">OpenAI / ChatGPT</option><option value="claude">Anthropic / Claude</option><option value="gemini">Google / Gemini</option></select></div>
+  <div class="field"><label for="apiKey">API-ключ</label><input id="apiKey" type="password" placeholder="Вставь API-ключ"><small>Ключ сохраняется локально на этом устройстве. Эта стартовая версия пока не отправляет запросы к провайдерам.</small></div>
+  <div class="field"><label for="modelId">Название модели (необязательно)</label><input id="modelId" placeholder="Например, модель из кабинета провайдера"></div>
+  <button class="save" id="saveSettings">Сохранить настройки</button>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const names={deepseek:"DeepSeek",chatgpt:"ChatGPT",claude:"Claude",gemini:"Gemini",local:"Demo AI"};
+const desc={deepseek:"DeepSeek API",chatgpt:"OpenAI API",claude:"Anthropic API",gemini:"Google AI API",local:"Демонстрационный режим"};
+let selected="deepseek",hasMessages=false;
+const $=id=>document.getElementById(id);
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2600)}
+function selectModel(id){selected=id;document.querySelectorAll(".model").forEach(b=>b.classList.toggle("active",b.dataset.model===id));$("currentName").textContent=names[id];$("currentDesc").textContent=desc[id]+" · "+(id==="local"?"готов":"подключение не настроено");$("provider").value=id==="local"?"deepseek":id;loadKey();if(hasMessages)toast("Выбрана модель: "+names[id]);}
+document.querySelectorAll(".model").forEach(b=>b.addEventListener("click",()=>selectModel(b.dataset.model)));
+function showSettings(){ $("settings").style.display="flex";$("provider").value=selected==="local"?"deepseek":selected;loadKey(); }
+function loadKey(){let p=$("provider").value;let data=JSON.parse(localStorage.getItem("au_keys")||"{}");$("apiKey").value=data[p]?.key||"";$("modelId").value=data[p]?.model||"";}
+$("provider").addEventListener("change",loadKey);
+$("settingsBtn").onclick=showSettings;$("topSettings").onclick=showSettings;$("closeSettings").onclick=()=>$("settings").style.display="none";
+$("saveSettings").onclick=()=>{let p=$("provider").value,data=JSON.parse(localStorage.getItem("au_keys")||"{}");data[p]={key:$("apiKey").value,model:$("modelId").value};localStorage.setItem("au_keys",JSON.stringify(data));$("settings").style.display="none";toast("Настройки сохранены на этом устройстве");if(p===selected)$("currentDesc").textContent=desc[p]+" · ключ сохранён локально";};
+$("aboutBtn").onclick=()=>toast("AI UNIVERSE · COSMOS · Версия 0.1 — интерфейс-прототип");
+function addMessage(role,text){let el=document.createElement("div");el.className="msg "+role;if(role==="ai"){let l=document.createElement("div");l.className="msglabel";l.textContent=names[selected].toUpperCase()+" · ДЕМО";el.appendChild(l)}let t=document.createElement("div");t.textContent=text;el.appendChild(t);$("messages").appendChild(el);el.scrollIntoView({behavior:"smooth",block:"end"});}
+function send(){let v=$("prompt").value.trim();if(!v)return;if(!hasMessages){$("welcome").style.display="none";$("quick").style.display="none";$("messages").style.display="flex";hasMessages=true;}addMessage("user",v);$("prompt").value="";let response=selected==="local"?"Это демонстрационный ответ AI UNIVERSE. Сейчас подключён только интерфейс. Чтобы получать настоящие ответы, потребуется интеграция с API выбранного ИИ. Открой ⚙ Настройки и API для следующего этапа.":"Провайдер "+names[selected]+" пока не подключён к серверу. Это интерфейс-прототип, а не настоящий ответ модели. Следующий этап — безопасно подключить "+names[selected]+" API.";
+setTimeout(()=>addMessage("ai",response),450);}
+$("send").onclick=send;$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}});
+document.querySelectorAll(".quick button").forEach(b=>b.onclick=()=>{$("prompt").value=b.dataset.prompt;$("prompt").focus();});
+$("newChat").onclick=()=>{$("messages").innerHTML="";$("messages").style.display="none";$("welcome").style.display="block";$("quick").style.display="grid";hasMessages=false;$("prompt").value="";};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
